@@ -19,7 +19,7 @@ import {
 } from "lucide-react";
 import { useLingo } from "@/components/LingoProvider";
 import { DUE_REASON_META } from "@/lib/srs";
-import { CAREER_OPTIONS, getTrackOption, HSK_OPTIONS } from "@/lib/tracks";
+import { CAREER_OPTIONS, getTrackOption, getVocabForCategory, HSK_OPTIONS } from "@/lib/tracks";
 import type { GoalCategory, TrackType } from "@/types/lingo";
 
 const NAV_ITEMS = [
@@ -87,7 +87,7 @@ export function AppHeader() {
   const activeOption = getTrackOption(state.activeTrack.category);
 
   function getCategoryCount(category: GoalCategory) {
-    const items = vocabBank.filter((v) => v.category === category);
+    const items = getVocabForCategory(vocabBank, category);
     const learned = items.filter((v) => {
       const p = state.progressByVocabId[v.id];
       return p && p.status !== "new";

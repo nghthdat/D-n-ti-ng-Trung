@@ -18,6 +18,8 @@ const HSK_JSON_FILES = [
   "/data/hsk/hsk6.json",
 ];
 
+const OFFICE_COMMON_JSON = "/data/career/office-common.json";
+
 async function fetchCsv<T extends Record<string, unknown>>(url: string): Promise<T[] | null> {
   try {
     const res = await fetch(url, { cache: "no-store" });
@@ -30,16 +32,27 @@ async function fetchCsv<T extends Record<string, unknown>>(url: string): Promise
   }
 }
 
-async function fetchLocalHskVocab(): Promise<VocabItem[] | null> {
+async function fetchLocalVocab(): Promise<VocabItem[] | null> {
   try {
-    const responses = await Promise.all(
-      HSK_JSON_FILES.map((url) => fetch(url))
-    );
-    if (responses.some((r) => !r.ok)) return null;
-    const chunks = (await Promise.all(
-      responses.map((r) => r.json() as Promise<VocabItem[]>)
-    )).flat();
-    return chunks.length > 0 ? chunks : null;
+    const [hskResponses, officeRes] = await Promise.all([
+      Promise.all(HSK_JSON_FILES.map((url) => fetch(url))),
+      fetch(OFFICE_COMMON_JSON),
+    ]);
+    const hskChunks = hskResponses.every((r) => r.ok)
+      ? (await Promise.all(hskResponses.map((r) => r.json() as Promise<VocabItem[]>))).flat()
+      : [];
+    const officeItems = officeRes.ok
+      ? ((await officeRes.json()) as VocabItem[])
+      : [];
+
+    if (!hskChunks.length && !officeItems.length) return null;
+
+    const hskVocab = hskChunks.length
+      ? hskChunks
+      : VOCAB_BANK.filter((v) => v.track === "hsk");
+    const careerDirect = VOCAB_BANK.filter((v) => v.track !== "hsk");
+
+    return [...hskVocab, ...careerDirect, ...officeItems];
   } catch {
     return null;
   }
@@ -48,7 +61,7 @@ async function fetchLocalHskVocab(): Promise<VocabItem[] | null> {
 /**
  * Thứ tự ưu tiên nguồn dữ liệu:
  * 1. Google Sheets CSV (nếu có biến môi trường NEXT_PUBLIC_*_CSV_URL)
- * 2. Dữ liệu HSK 1–6 (3.0) cục bộ trong /public/data/hsk/*.json + từ vựng ngành nghề mẫu
+ * 2. Dữ liệu HSK 1–6 (3.0) + từ vựng văn phòng dùng chung cho 8 ngành nghề trong /public/data/
  * 3. Mock data an toàn trong src/data/mock-data.ts
  */
 export async function loadLingoDataset(): Promise<LingoDataset> {
@@ -57,11 +70,10 @@ export async function loadLingoDataset(): Promise<LingoDataset> {
   const examsUrl = process.env.NEXT_PUBLIC_EXAMS_CSV_URL?.trim();
 
   if (!vocabUrl && !tasksUrl && !examsUrl) {
-    const localHsk = await fetchLocalHskVocab();
-    if (localHsk) {
-      const careerItems = VOCAB_BANK.filter((v) => v.track !== "hsk");
+    const localVocab = await fetchLocalVocab();
+    if (localVocab) {
       return {
-        vocabBank: [...localHsk, ...careerItems],
+        vocabBank: localVocab,
         practiceTasks: PRACTICE_TASKS,
         mockExams: MOCK_EXAMS,
         source: "hsk-json",
@@ -81,10 +93,8 @@ export async function loadLingoDataset(): Promise<LingoDataset> {
     examsUrl ? fetchCsv<Record<string, unknown>>(examsUrl) : Promise.resolve(null),
   ]);
 
-  const localHsk = !csvVocab ? await fetchLocalHskVocab() : null;
-  const fallbackVocab = localHsk
-    ? [...localHsk, ...VOCAB_BANK.filter((v) => v.track !== "hsk")]
-    : VOCAB_BANK;
+  const localVocab = !csvVocab ? await fetchLocalVocab() : null;
+  const fallbackVocab = localVocab ?? VOCAB_BANK;
 
   const vocabBank: VocabItem[] = csvVocab
     ? (csvVocab as unknown as VocabItem[]).filter((v) => v.id && v.hanzi)
@@ -107,6 +117,6 @@ export async function loadLingoDataset(): Promise<LingoDataset> {
     vocabBank: vocabBank.length ? vocabBank : fallbackVocab,
     practiceTasks: practiceTasks.length ? practiceTasks : PRACTICE_TASKS,
     mockExams: mockExams.length ? mockExams : MOCK_EXAMS,
-    source: csvVocab || csvTasks || csvExams ? "csv" : localHsk ? "hsk-json" : "mock",
+    source: csvVocab || csvTasks || csvExams ? "csv" : localVocab ? "hsk-json" : "mock",
   };
 }

@@ -5,7 +5,7 @@ import Link from "next/link";
 import { Briefcase, ClipboardCheck, GraduationCap, Play, Volume2 } from "lucide-react";
 import { useLingo } from "@/components/LingoProvider";
 import { speakChinese } from "@/lib/speech";
-import { CAREER_OPTIONS, getTrackOption, HSK_OPTIONS } from "@/lib/tracks";
+import { CAREER_OPTIONS, getTrackOption, getVocabForCategory, HSK_OPTIONS } from "@/lib/tracks";
 import type { GoalCategory, TrackType } from "@/types/lingo";
 
 export default function TopicsPage() {
@@ -27,7 +27,7 @@ export default function TopicsPage() {
   const options = tab === "hsk" ? HSK_OPTIONS : CAREER_OPTIONS;
 
   function countFor(cat: GoalCategory) {
-    return vocabBank.filter((v) => v.category === cat).length;
+    return getVocabForCategory(vocabBank, cat).length;
   }
 
   return (
@@ -165,6 +165,11 @@ export default function TopicsPage() {
                           <span className="text-xs font-medium text-vermilion">
                             {w.pinyin_tone}
                           </span>
+                          {w.sharedWithCareer && w.category !== state.activeTrack.category && (
+                            <span className="rounded bg-rose-wash px-1.5 py-0.5 text-[10px] font-medium text-vermilion">
+                              Văn phòng chung
+                            </span>
+                          )}
                           {w.han_viet && (
                             <span className="text-[11px] text-ink-muted">
                               HV: {w.han_viet}

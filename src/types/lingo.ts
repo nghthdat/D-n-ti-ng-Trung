@@ -39,6 +39,7 @@ export interface VocabItem {
   id: string;
   track: TrackType;
   category: GoalCategory;
+  sharedWithCareer?: boolean;
   sub_category: string;
   hanzi: string;
   han_viet?: string;

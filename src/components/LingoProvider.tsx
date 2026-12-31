@@ -3,6 +3,7 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { MOCK_EXAMS, PRACTICE_TASKS, VOCAB_BANK } from "@/data/mock-data";
 import { loadLingoDataset } from "@/lib/data-loader";
+import { getVocabForCategory } from "@/lib/tracks";
 import {
   addDaysIso,
   applySrsRating,
@@ -384,7 +385,7 @@ export function LingoProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const activeVocab = useMemo(
-    () => vocabBank.filter((v) => v.category === state.activeTrack.category),
+    () => getVocabForCategory(vocabBank, state.activeTrack.category),
     [vocabBank, state.activeTrack.category]
   );
 

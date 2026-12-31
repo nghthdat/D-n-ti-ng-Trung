@@ -5,7 +5,7 @@ import { BookOpen, Search, Volume2 } from "lucide-react";
 import { useLingo } from "@/components/LingoProvider";
 import { DUE_REASON_META } from "@/lib/srs";
 import { speakChinese } from "@/lib/speech";
-import { getTrackOption } from "@/lib/tracks";
+import { getTrackOption, getVocabForCategory } from "@/lib/tracks";
 
 type StatusFilter = "all" | "review" | "learning" | "mastered";
 
@@ -27,8 +27,11 @@ export default function VocabBankPage() {
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return vocabBank.filter((item) => {
-      if (scope === "active" && item.category !== state.activeTrack.category) return false;
+    const basePool =
+      scope === "active"
+        ? getVocabForCategory(vocabBank, state.activeTrack.category)
+        : vocabBank;
+    return basePool.filter((item) => {
       const p = state.progressByVocabId[item.id];
       const st = p?.status ?? "new";
       if (statusFilter !== "all" && st !== statusFilter) return false;

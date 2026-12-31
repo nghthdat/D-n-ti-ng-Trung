@@ -28,7 +28,7 @@ import {
   evaluateTypingAnswer,
 } from "@/lib/srs";
 import { speakChinese, speakChineseSlow } from "@/lib/speech";
-import { getTrackOption } from "@/lib/tracks";
+import { getTrackOption, getVocabForCategory } from "@/lib/tracks";
 import type {
   ErrorCategoryKey,
   PracticeTask,
@@ -157,8 +157,7 @@ export function DashboardClient() {
     activeVocab.length > 0 ? Math.round((learnedCount / activeVocab.length) * 100) : 0;
 
   const trackDueItems = useMemo(
-    () =>
-      dueReviewVocab.filter((v) => v.category === state.activeTrack.category),
+    () => getVocabForCategory(dueReviewVocab, state.activeTrack.category),
     [dueReviewVocab, state.activeTrack.category]
   );
 

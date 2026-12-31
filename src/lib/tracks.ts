@@ -1,4 +1,4 @@
-import type { CareerCategory, HskCategory, TrackOption } from "@/types/lingo";
+import type { CareerCategory, GoalCategory, HskCategory, TrackOption, VocabItem } from "@/types/lingo";
 
 export const HSK_OPTIONS: TrackOption[] = [
   {
@@ -117,5 +117,30 @@ export const ALL_TRACK_OPTIONS: Record<HskCategory | CareerCategory, TrackOption
 
 export function getTrackOption(category: HskCategory | CareerCategory): TrackOption {
   return ALL_TRACK_OPTIONS[category] ?? HSK_OPTIONS[1];
+}
+
+const CAREER_CATEGORY_SET = new Set<GoalCategory>(CAREER_OPTIONS.map((o) => o.category));
+
+export function isCareerCategory(category: GoalCategory): boolean {
+  return CAREER_CATEGORY_SET.has(category);
+}
+
+/**
+ * Lấy danh sách từ vựng của một lộ trình.
+ * Với 8 ngành nghề, tự động bổ sung bộ từ văn phòng dùng chung (sharedWithCareer)
+ * mà không nhân bản dữ liệu và không trùng mặt chữ Hán với từ chuyên ngành đã có.
+ */
+export function getVocabForCategory(
+  vocabBank: VocabItem[],
+  category: GoalCategory
+): VocabItem[] {
+  const direct = vocabBank.filter((v) => v.category === category);
+  if (!isCareerCategory(category)) return direct;
+
+  const directHanzi = new Set(direct.map((v) => v.hanzi));
+  const shared = vocabBank.filter(
+    (v) => v.sharedWithCareer && v.category !== category && !directHanzi.has(v.hanzi)
+  );
+  return [...direct, ...shared];
 }
 
