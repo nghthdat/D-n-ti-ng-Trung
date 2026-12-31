@@ -47,6 +47,7 @@ export interface VocabItem {
   meaning_vi: string;
   pos: string;
   example_zh: string;
+  example_pinyin?: string;
   example_vi: string;
   cloze_zh: string;
   homophone_hint: string;

@@ -21,6 +21,7 @@ export default function VocabBankPage() {
   const [query, setQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState<StatusFilter>("all");
   const [scope, setScope] = useState<"active" | "all">("all");
+  const [visibleCount, setVisibleCount] = useState(40);
 
   const trackOption = getTrackOption(state.activeTrack.category);
 
@@ -41,6 +42,8 @@ export default function VocabBankPage() {
     });
   }, [vocabBank, query, statusFilter, scope, state.activeTrack.category, state.progressByVocabId]);
 
+  const visibleItems = filtered.slice(0, visibleCount);
+
   return (
     <main className="mx-auto max-w-[1120px] space-y-6 px-4 pb-24 pt-6 md:px-6 md:pb-12 md:pt-8">
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
@@ -57,7 +60,10 @@ export default function VocabBankPage() {
         <div className="inline-flex rounded-xl bg-rose-wash p-1 text-xs font-semibold">
           <button
             type="button"
-            onClick={() => setScope("all")}
+            onClick={() => {
+              setScope("all");
+              setVisibleCount(40);
+            }}
             className={`rounded-lg px-3.5 py-2 ${
               scope === "all" ? "bg-white text-vermilion shadow-xs" : "text-ink-muted"
             }`}
@@ -66,7 +72,10 @@ export default function VocabBankPage() {
           </button>
           <button
             type="button"
-            onClick={() => setScope("active")}
+            onClick={() => {
+              setScope("active");
+              setVisibleCount(40);
+            }}
             className={`rounded-lg px-3.5 py-2 ${
               scope === "active" ? "bg-white text-vermilion shadow-xs" : "text-ink-muted"
             }`}
@@ -83,7 +92,10 @@ export default function VocabBankPage() {
           <input
             type="search"
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            onChange={(e) => {
+              setQuery(e.target.value);
+              setVisibleCount(40);
+            }}
             placeholder="Tìm chữ Hán, Pinyin hoặc nghĩa tiếng Việt..."
             className="w-full rounded-xl border border-petal-line bg-blush-paper py-2.5 pl-10 pr-4 text-sm text-ink focus:border-vermilion focus:bg-white focus:outline-none"
           />
@@ -101,7 +113,10 @@ export default function VocabBankPage() {
             <button
               key={key}
               type="button"
-              onClick={() => setStatusFilter(key)}
+              onClick={() => {
+                setStatusFilter(key);
+                setVisibleCount(40);
+              }}
               className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
                 statusFilter === key
                   ? "bg-vermilion text-white"
@@ -116,8 +131,15 @@ export default function VocabBankPage() {
 
       {/* Word Cards */}
       {filtered.length > 0 ? (
-        <div className="grid grid-cols-1 gap-3.5 md:grid-cols-2">
-          {filtered.map((item) => {
+        <div className="space-y-4">
+          <div className="flex items-center justify-between text-xs text-ink-muted">
+            <span>
+              Đang hiển thị <strong className="text-ink">{visibleItems.length}</strong> /{" "}
+              <strong className="text-ink">{filtered.length}</strong> từ
+            </span>
+          </div>
+          <div className="grid grid-cols-1 gap-3.5 md:grid-cols-2">
+          {visibleItems.map((item) => {
             const p = state.progressByVocabId[item.id];
             const meta = STATUS_META[p?.status ?? "new"];
             return (
@@ -168,6 +190,18 @@ export default function VocabBankPage() {
               </article>
             );
           })}
+          </div>
+          {filtered.length > visibleCount && (
+            <div className="flex justify-center pt-2">
+              <button
+                type="button"
+                onClick={() => setVisibleCount((c) => c + 40)}
+                className="rounded-xl border border-petal-strong bg-white px-5 py-2.5 text-sm font-semibold text-vermilion transition-colors hover:bg-rose-wash"
+              >
+                Xem thêm 40 từ ({filtered.length - visibleCount} từ còn lại)
+              </button>
+            </div>
+          )}
         </div>
       ) : (
         <div className="lingo-card p-10 text-center text-sm text-ink-muted">

@@ -165,6 +165,7 @@ export function DashboardClient() {
   // Quick-view track vocabulary drawer (shows all 8/10 words with filter!)
   const [showVocabDrawer, setShowVocabDrawer] = useState(false);
   const [drawerFilter, setDrawerFilter] = useState<"all" | "learned" | "unlearned">("all");
+  const [drawerLimit, setDrawerLimit] = useState(30);
 
   const drawerVocab = useMemo(() => {
     return activeVocab.filter((v) => {
@@ -523,7 +524,10 @@ export function DashboardClient() {
                   <button
                     key={key}
                     type="button"
-                    onClick={() => setDrawerFilter(key)}
+                    onClick={() => {
+                      setDrawerFilter(key);
+                      setDrawerLimit(30);
+                    }}
                     className={`rounded-lg px-3 py-1 transition-colors ${
                       drawerFilter === key
                         ? "bg-rose-wash text-vermilion"
@@ -537,7 +541,7 @@ export function DashboardClient() {
             </div>
 
             <div className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-              {drawerVocab.map((w) => {
+              {drawerVocab.slice(0, drawerLimit).map((w) => {
                 const p = state.progressByVocabId[w.id];
                 const isLearned = Boolean(p && p.status !== "new");
                 const isDue = p?.status === "review";
@@ -591,6 +595,17 @@ export function DashboardClient() {
                 );
               })}
             </div>
+            {drawerVocab.length > drawerLimit && (
+              <div className="mt-3 flex justify-center">
+                <button
+                  type="button"
+                  onClick={() => setDrawerLimit((n) => n + 30)}
+                  className="rounded-xl border border-petal-strong bg-white px-4 py-2 text-xs font-semibold text-vermilion hover:bg-rose-wash"
+                >
+                  Xem thêm 30 từ ({drawerVocab.length - drawerLimit} từ còn lại)
+                </button>
+              </div>
+            )}
           </div>
         )}
       </section>

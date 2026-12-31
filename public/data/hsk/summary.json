@@ -1,0 +1,114 @@
+{
+  "source_title": "Copy of Luyện Gõ HSK1 - HSK6 3.0",
+  "source_id": "1Jb7MGj2z5AXBKhwGpbvrb_G10eexndRKdnJjHFAHUJI",
+  "standard": "HSK 3.0",
+  "generated_at": "2026-12-31T08:20:12.467800+00:00",
+  "levels": {
+    "HSK1": {
+      "count": 500,
+      "file": "/data/hsk/hsk1.json",
+      "size_kb": 216.9,
+      "cloze_exact": 494,
+      "sub_categories": {
+        "Danh từ": 203,
+        "Động từ": 88,
+        "Khác": 71,
+        "Tính từ": 41,
+        "Đại từ": 31,
+        "Số từ & Lượng từ": 28,
+        "Phó từ & Trạng từ": 24,
+        "Giới từ · Liên từ · Trợ từ": 11,
+        "Tiền tố & Hậu tố": 3
+      }
+    },
+    "HSK2": {
+      "count": 772,
+      "file": "/data/hsk/hsk2.json",
+      "size_kb": 342.7,
+      "cloze_exact": 764,
+      "sub_categories": {
+        "Danh từ": 333,
+        "Động từ": 152,
+        "Khác": 92,
+        "Tính từ": 76,
+        "Phó từ & Trạng từ": 37,
+        "Số từ & Lượng từ": 35,
+        "Giới từ · Liên từ · Trợ từ": 26,
+        "Đại từ": 16,
+        "Tiền tố & Hậu tố": 4,
+        "Thán từ & Tượng thanh": 1
+      }
+    },
+    "HSK3": {
+      "count": 973,
+      "file": "/data/hsk/hsk3.json",
+      "size_kb": 438.1,
+      "cloze_exact": 967,
+      "sub_categories": {
+        "Danh từ": 397,
+        "Động từ": 291,
+        "Tính từ": 118,
+        "Khác": 61,
+        "Phó từ & Trạng từ": 56,
+        "Giới từ · Liên từ · Trợ từ": 20,
+        "Số từ & Lượng từ": 12,
+        "Đại từ": 12,
+        "Tiền tố & Hậu tố": 5,
+        "Thán từ & Tượng thanh": 1
+      }
+    },
+    "HSK4": {
+      "count": 1000,
+      "file": "/data/hsk/hsk4.json",
+      "size_kb": 455.3,
+      "cloze_exact": 994,
+      "sub_categories": {
+        "Danh từ": 399,
+        "Động từ": 310,
+        "Tính từ": 130,
+        "Khác": 78,
+        "Phó từ & Trạng từ": 39,
+        "Giới từ · Liên từ · Trợ từ": 22,
+        "Số từ & Lượng từ": 16,
+        "Đại từ": 5,
+        "Thán từ & Tượng thanh": 1
+      }
+    },
+    "HSK5": {
+      "count": 1071,
+      "file": "/data/hsk/hsk5.json",
+      "size_kb": 503.3,
+      "cloze_exact": 1059,
+      "sub_categories": {
+        "Danh từ": 444,
+        "Động từ": 377,
+        "Tính từ": 110,
+        "Khác": 77,
+        "Phó từ & Trạng từ": 37,
+        "Số từ & Lượng từ": 10,
+        "Giới từ · Liên từ · Trợ từ": 9,
+        "Đại từ": 5,
+        "Tiền tố & Hậu tố": 1,
+        "Thán từ & Tượng thanh": 1
+      }
+    },
+    "HSK6": {
+      "count": 1140,
+      "file": "/data/hsk/hsk6.json",
+      "size_kb": 535.1,
+      "cloze_exact": 1127,
+      "sub_categories": {
+        "Danh từ": 502,
+        "Động từ": 363,
+        "Tính từ": 109,
+        "Khác": 95,
+        "Phó từ & Trạng từ": 30,
+        "Giới từ · Liên từ · Trợ từ": 20,
+        "Số từ & Lượng từ": 11,
+        "Đại từ": 6,
+        "Tiền tố & Hậu tố": 4
+      }
+    }
+  },
+  "total": 5456
+}

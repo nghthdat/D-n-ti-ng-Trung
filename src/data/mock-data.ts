@@ -335,7 +335,7 @@ export const PRACTICE_TASKS: PracticeTask[] = [
     track: "hsk",
     category: "HSK2",
     task_type: "sentence_builder",
-    target_vocab_id: "hsk2-001",
+    target_vocab_id: "hsk1-420",
     prompt_text: "Tôi học tiếng Trung mỗi tối (cẩn thận khối nhiễu).",
     options_json: JSON.stringify(["学习", "我", "中文", "每天晚上", "在", "给"]),
     answer_key: "我每天晚上学习中文",
@@ -347,7 +347,7 @@ export const PRACTICE_TASKS: PracticeTask[] = [
     track: "hsk",
     category: "HSK2",
     task_type: "sentence_builder",
-    target_vocab_id: "hsk2-005",
+    target_vocab_id: "hsk1-334",
     prompt_text: "Sáng mai bạn có thời gian không?",
     options_json: JSON.stringify(["时间吗", "明天上午", "你", "有", "了"]),
     answer_key: "你明天上午有时间吗",
@@ -359,7 +359,7 @@ export const PRACTICE_TASKS: PracticeTask[] = [
     track: "hsk",
     category: "HSK2",
     task_type: "mcq",
-    target_vocab_id: "hsk2-004",
+    target_vocab_id: "hsk1-187",
     prompt_text: "Trật tự Thời gian – Địa điểm: Chọn câu đúng nghĩa 'Chiều nay tôi học ở công ty'.",
     options_json: JSON.stringify([
       "我今天下午在公司学习。",
@@ -374,7 +374,7 @@ export const PRACTICE_TASKS: PracticeTask[] = [
     track: "hsk",
     category: "HSK2",
     task_type: "mcq",
-    target_vocab_id: "hsk2-008",
+    target_vocab_id: "hsk1-224",
     prompt_text: "Chọn chữ Hán đúng cho câu: 我____做的菜非常好吃。(mẹ - thanh 1, mā)",
     options_json: JSON.stringify(["妈", "马", "骂", "吗"]),
     answer_key: "妈",
@@ -385,7 +385,7 @@ export const PRACTICE_TASKS: PracticeTask[] = [
     track: "hsk",
     category: "HSK2",
     task_type: "writing",
-    target_vocab_id: "hsk2-002",
+    target_vocab_id: "hsk1-486",
     prompt_text: "Đặt 1 câu ngắn dùng từ 准备 (chuẩn bị) nói về kế hoạch học tập hoặc đi làm của bạn.",
     options_json: JSON.stringify(["我正在准备考试。", "我准备明天学习中文。"]),
     answer_key: "准备",
@@ -490,7 +490,7 @@ export const MOCK_EXAMS: MockExamItem[] = [
     ]),
     correct_answer: "Mỗi tối học tiếng Trung 30 phút",
     explanation_vi: "每天晚上 = mỗi tối; 三十分钟 = 30 phút; 学习中文 = học tiếng Trung.",
-    related_vocab_id: "hsk2-001",
+    related_vocab_id: "hsk1-420",
   },
   {
     exam_id: "hsk2-mini-01",
@@ -507,7 +507,7 @@ export const MOCK_EXAMS: MockExamItem[] = [
     ]),
     correct_answer: "Sáng mai bạn có rảnh không?",
     explanation_vi: "明天上午 = sáng mai; 有时间吗 = có thời gian / rảnh không?",
-    related_vocab_id: "hsk2-005",
+    related_vocab_id: "hsk1-334",
   },
   {
     exam_id: "hsk2-mini-01",
@@ -520,7 +520,7 @@ export const MOCK_EXAMS: MockExamItem[] = [
     options_json: JSON.stringify(["帮助", "公司", "问题", "意思"]),
     correct_answer: "帮助",
     explanation_vi: "Cấu trúc: 谢谢你帮助我... = Cảm ơn bạn đã giúp tôi...",
-    related_vocab_id: "hsk2-003",
+    related_vocab_id: "hsk2-012",
   },
   {
     exam_id: "hsk2-mini-01",
@@ -537,7 +537,7 @@ export const MOCK_EXAMS: MockExamItem[] = [
     ]),
     correct_answer: "我妈做的菜非常好吃。",
     explanation_vi: "妈 (mā, thanh 1) nghĩa là mẹ. Tránh nhầm với 马 (ngựa) và 骂 (mắng).",
-    related_vocab_id: "hsk2-008",
+    related_vocab_id: "hsk1-224",
   },
   {
     exam_id: "hsk2-mini-01",
@@ -554,7 +554,7 @@ export const MOCK_EXAMS: MockExamItem[] = [
     ]),
     correct_answer: "我正在准备考试。",
     explanation_vi: "Trật tự chuẩn: Chủ ngữ (我) + 正在 + Động từ (准备) + Tân ngữ (考试).",
-    related_vocab_id: "hsk2-002",
+    related_vocab_id: "hsk1-486",
   },
   {
     exam_id: "hsk2-drill-01",
@@ -571,7 +571,7 @@ export const MOCK_EXAMS: MockExamItem[] = [
     ]),
     correct_answer: "Câu này có nghĩa là gì?",
     explanation_vi: "什么意思 (shénme yìsi) là mẫu câu HSK 2 rất hay gặp khi hỏi nghĩa.",
-    related_vocab_id: "hsk2-010",
+    related_vocab_id: "hsk2-666",
   },
 ];
 

@@ -11,6 +11,7 @@ import type { GoalCategory, TrackType } from "@/types/lingo";
 export default function TopicsPage() {
   const { state, vocabBank, activeVocab, setActiveTrack } = useLingo();
   const [tab, setTab] = useState<TrackType>(state.activeTrack.track);
+  const [expandedGroups, setExpandedGroups] = useState<Record<string, boolean>>({});
   const trackOption = getTrackOption(state.activeTrack.category);
 
   const groupedBySub = useMemo(() => {
@@ -76,7 +77,10 @@ export default function TopicsPage() {
             <button
               key={opt.category}
               type="button"
-              onClick={() => setActiveTrack({ track: tab, category: opt.category })}
+              onClick={() => {
+                setActiveTrack({ track: tab, category: opt.category });
+                setExpandedGroups({});
+              }}
               className={`flex flex-col items-start rounded-2xl border p-4 text-left transition-colors ${
                 isSelected
                   ? "border-vermilion bg-rose-wash"
@@ -88,7 +92,7 @@ export default function TopicsPage() {
                   {opt.sealChar}
                 </span>
                 <span className="rounded-full bg-white px-2 py-0.5 text-[11px] font-semibold text-ink-muted border border-petal-line">
-                  {total > 0 ? `${total} từ mẫu` : "Sắp nạp CSV"}
+                  {total > 0 ? `${total.toLocaleString("vi-VN")} từ` : "Sắp nạp CSV"}
                 </span>
               </div>
               <p className="mt-3 text-sm font-bold text-ink">{opt.label}</p>
@@ -133,14 +137,22 @@ export default function TopicsPage() {
 
         {groupedBySub.length > 0 && (
           <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2">
-            {groupedBySub.map(([subName, items]) => (
+            {groupedBySub.map(([subName, items]) => {
+              const isExpanded = Boolean(expandedGroups[subName]);
+              const shownItems = isExpanded ? items : items.slice(0, 12);
+              return (
               <div
                 key={subName}
                 className="rounded-2xl border border-petal-line bg-blush-paper p-4"
               >
-                <p className="text-sm font-bold text-ink">{subName}</p>
+                <div className="flex items-center justify-between gap-2">
+                  <p className="text-sm font-bold text-ink">{subName}</p>
+                  <span className="rounded-full bg-white px-2 py-0.5 text-[11px] font-semibold text-ink-muted border border-petal-line">
+                    {items.length} từ
+                  </span>
+                </div>
                 <div className="mt-3 space-y-2">
-                  {items.map((w) => (
+                  {shownItems.map((w) => (
                     <div
                       key={w.id}
                       className="flex items-center justify-between gap-3 rounded-xl bg-white px-3.5 py-2.5 border border-petal-line/70"
@@ -172,8 +184,22 @@ export default function TopicsPage() {
                     </div>
                   ))}
                 </div>
+                {items.length > 12 && (
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setExpandedGroups((prev) => ({ ...prev, [subName]: !prev[subName] }))
+                    }
+                    className="mt-3 w-full rounded-xl border border-petal-line bg-white py-2 text-xs font-semibold text-vermilion transition-colors hover:bg-rose-wash"
+                  >
+                    {isExpanded
+                      ? "Thu gọn"
+                      : `Xem tất cả ${items.length} từ (${items.length - 12} từ nữa)`}
+                  </button>
+                )}
               </div>
-            ))}
+              );
+            })}
           </div>
         )}
       </section>

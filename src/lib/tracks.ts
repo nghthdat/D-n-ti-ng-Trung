@@ -7,7 +7,7 @@ export const HSK_OPTIONS: TrackOption[] = [
     shortLabel: "HSK 1",
     subtitle: "Nền tảng giao tiếp cơ bản",
     sealChar: "一",
-    examDateHint: "150 từ cốt lõi",
+    examDateHint: "500 từ HSK 3.0",
   },
   {
     category: "HSK2",
@@ -15,7 +15,7 @@ export const HSK_OPTIONS: TrackOption[] = [
     shortLabel: "HSK 2",
     subtitle: "Sơ cấp thực dụng",
     sealChar: "学",
-    examDateHint: "Còn 42 ngày đến đợt thi",
+    examDateHint: "772 từ HSK 3.0 · 42 ngày đến đợt thi",
   },
   {
     category: "HSK3",
@@ -23,7 +23,7 @@ export const HSK_OPTIONS: TrackOption[] = [
     shortLabel: "HSK 3",
     subtitle: "Giao tiếp sinh hoạt & học tập",
     sealChar: "通",
-    examDateHint: "600 từ cốt lõi",
+    examDateHint: "973 từ HSK 3.0",
   },
   {
     category: "HSK4",
@@ -31,7 +31,7 @@ export const HSK_OPTIONS: TrackOption[] = [
     shortLabel: "HSK 4",
     subtitle: "Trung cấp & môi trường công sở",
     sealChar: "达",
-    examDateHint: "1200 từ cốt lõi",
+    examDateHint: "1.000 từ HSK 3.0",
   },
   {
     category: "HSK5",
@@ -39,7 +39,7 @@ export const HSK_OPTIONS: TrackOption[] = [
     shortLabel: "HSK 5",
     subtitle: "Đọc hiểu báo chí & học thuật",
     sealChar: "精",
-    examDateHint: "2500 từ cốt lõi",
+    examDateHint: "1.071 từ HSK 3.0",
   },
   {
     category: "HSK6",
@@ -47,7 +47,7 @@ export const HSK_OPTIONS: TrackOption[] = [
     shortLabel: "HSK 6",
     subtitle: "Thành thạo chuyên sâu",
     sealChar: "博",
-    examDateHint: "5000+ từ cốt lõi",
+    examDateHint: "1.140 từ HSK 3.0",
   },
 ];
 

@@ -22,7 +22,7 @@ import type {
   VocabItem,
 } from "@/types/lingo";
 
-const STORAGE_KEY = "lingo_state_v2";
+const STORAGE_KEY = "lingo_state_v3";
 
 function emptyErrors(): Record<ErrorCategoryKey, number> {
   return { homophone: 0, wordOrder: 0, literalTranslation: 0 };
@@ -35,9 +35,9 @@ function createInitialState(): LingoPersistedState {
   return {
     activeTrack: { track: "hsk", category: "HSK2" },
     progressByVocabId: {
-      // HSK 2: 4 / 10 từ đã học (khớp 4 phiên HSK 2, 2 từ đến hạn ôn hôm nay)
-      "hsk2-001": {
-        vocab_id: "hsk2-001",
+      // HSK 3.0 (ánh xạ đúng ID từ bảng HSK 1–2): 学习, 准备, 帮助, 妈妈/妈
+      "hsk1-420": {
+        vocab_id: "hsk1-420",
         status: "review",
         srs_interval_days: 1,
         next_review_date: today,
@@ -45,24 +45,24 @@ function createInitialState(): LingoPersistedState {
         typing_accuracy: 78,
         due_reason: "meaning",
       },
-      "hsk2-002": {
-        vocab_id: "hsk2-002",
+      "hsk1-486": {
+        vocab_id: "hsk1-486",
         status: "mastered",
         srs_interval_days: 8,
         next_review_date: addDaysIso(today, 5),
         forget_count: 0,
         typing_accuracy: 95,
       },
-      "hsk2-003": {
-        vocab_id: "hsk2-003",
+      "hsk2-012": {
+        vocab_id: "hsk2-012",
         status: "learning",
         srs_interval_days: 3,
         next_review_date: addDaysIso(today, 2),
         forget_count: 0,
         typing_accuracy: 86,
       },
-      "hsk2-008": {
-        vocab_id: "hsk2-008",
+      "hsk1-224": {
+        vocab_id: "hsk1-224",
         status: "review",
         srs_interval_days: 1,
         next_review_date: today,
@@ -126,7 +126,7 @@ function createInitialState(): LingoPersistedState {
 
 interface LingoContextValue {
   hydrated: boolean;
-  dataSource: "mock" | "csv";
+  dataSource: "mock" | "hsk-json" | "csv";
   vocabBank: VocabItem[];
   practiceTasks: PracticeTask[];
   mockExams: MockExamItem[];
@@ -155,7 +155,7 @@ export function LingoProvider({ children }: { children: React.ReactNode }) {
   const [vocabBank, setVocabBank] = useState<VocabItem[]>(VOCAB_BANK);
   const [practiceTasks, setPracticeTasks] = useState<PracticeTask[]>(PRACTICE_TASKS);
   const [mockExams, setMockExams] = useState<MockExamItem[]>(MOCK_EXAMS);
-  const [dataSource, setDataSource] = useState<"mock" | "csv">("mock");
+  const [dataSource, setDataSource] = useState<"mock" | "hsk-json" | "csv">("mock");
 
   useEffect(() => {
     try {
