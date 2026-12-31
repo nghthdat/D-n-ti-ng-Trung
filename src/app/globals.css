@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-blush-paper: #fff9fa;
+  --color-rose-wash: #fdf2f4;
+  --color-petal-line: #f6dce1;
+  --color-petal-strong: #f0bfc8;
+  --color-vermilion: #d93848;
+  --color-vermilion-dark: #be2b3b;
+  --color-ink: #1f2937;
+  --color-ink-muted: #6b7280;
+  --font-sans: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-hanzi: var(--font-noto-sc), "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: #fff9fa;
+    color: #1f2937;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #fff9fa;
+    color: #1f2937;
+    font-family: var(--font-sans);
+    min-height: 100dvh;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  :focus-visible {
+    outline: 2px solid #d93848;
+    outline-offset: 2px;
+  }
+}
+
+.font-hanzi {
+  font-family: var(--font-hanzi);
+}
+
+/* Tactile card surface (avoid heavy generic gray drop shadow) */
+.lingo-card {
+  background-color: #ffffff;
+  border: 1px solid #f6dce1;
+  border-radius: 20px;
+}
+
+.lingo-card-hero {
+  background: linear-gradient(135deg, #fff3f5 0%, #ffffff 55%, #fff9fa 100%);
+  border: 1px solid #f3cfd6;
+  border-radius: 24px;
+}
+
+/* Flashcard 3D flip */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.flip-inner {
+  position: relative;
+  width: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.flip-inner.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.flip-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.flip-back {
+  transform: rotateY(180deg);
+}
+
+/* Soft horizontal shake for incorrect homophone / order feedback */
+@keyframes shake-soft {
+  0%, 100% { transform: translateX(0); }
+  22% { transform: translateX(-5px); }
+  45% { transform: translateX(5px); }
+  70% { transform: translateX(-3px); }
+  88% { transform: translateX(2px); }
+}
+
+.animate-shake-soft {
+  animation: shake-soft 0.34s ease-in-out;
+}
+
+/* Subtle seal-stamp rotation on active Hero Hanzi mark */
+.hanzi-seal {
+  border: 2px solid rgba(217, 56, 72, 0.24);
+  color: rgba(217, 56, 72, 0.88);
+  background: rgba(255, 255, 255, 0.72);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .flip-inner,
+  .animate-shake-soft {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
